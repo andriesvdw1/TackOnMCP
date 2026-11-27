@@ -139,39 +139,45 @@ The operation preserves the original file contents and refuses to rename the fil
 git clone <repository-url>
 cd TackOnMCP
 ```
-2. Create a virtual environment
-Windows:
+### 2. Create a virtual environment
+## Windows:
 
-PowerShell
+``` PowerShell
 python -m venv .venv
 .venv\Scripts\activate
-Linux:
+```
+## Linux:
 
-Bash
+``` Bash
 python3 -m venv .venv
 source .venv/bin/activate
-3. Install dependencies
-Bash
+```
+### 3. Install dependencies
+``` Bash
 python -m pip install --upgrade pip
 python -m pip install mcp requests
-4. Start the server
-Bash
+```
+### 4. Start the server
+``` Bash
 python TackOn.py
+```
 The server uses MCP's standard input/output (stdio) transport.
 
 It is intended to be launched by an MCP-compatible client rather than operated as a standalone HTTP server.
 
-Workspace Configuration
+### Workspace Configuration
 TackOn uses the directory from which the server process is launched as its workspace.
 
 The workspace is determined by:
 
-Python
+``` Python
 BASE_DIR = Path.cwd().resolve()
+```
 For example, if the server is launched from:
 
-Plaintext
+``` Plaintext
 C:\Users\Admin\TackOnWorkspace
+```
 That directory becomes the workspace for file operations.
 
 Files can be created inside subdirectories, provided those directories remain within the workspace.
