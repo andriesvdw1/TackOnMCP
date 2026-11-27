@@ -182,11 +182,11 @@ That directory becomes the workspace for file operations.
 
 Files can be created inside subdirectories, provided those directories remain within the workspace.
 
-Important: Launch the server with the intended workspace as its working directory. The workspace is not automatically set to the location of TackOn.py.
+# Important: Launch the server with the intended workspace as its working directory. The workspace is not automatically set to the location of TackOn.py.
 
-Security
+### Security
 TackOn includes basic filesystem protections:
-
+```
 Resolves paths before accessing files.
 
 Rejects paths outside the workspace.
@@ -202,24 +202,26 @@ Prevents extension changes from replacing existing destination files.
 The workspace restriction is an application-level safeguard, not a complete operating-system security boundary. For stronger isolation, run the server under a dedicated operating-system account with appropriate filesystem permissions.
 
 Only connect trusted MCP clients, since connected AI assistants can request file operations and downloads within the workspace.
-
-Running the Tests
+```
+### Running the Tests
 TackOn includes a pytest test suite covering file operations, extension handling, overwrite protection, and path validation.
 
-1. Install pytest
-Bash
+#### 1. Install pytest
+``` Bash
 python -m pip install pytest
-2. Run the tests
+```
+#### 2. Run the tests
 From the project directory:
 
-Bash
+``` Bash
 python -m pytest -v
+```
 The tests use temporary directories to isolate file operations and avoid modifying your actual workspace.
 
 Symbolic-link tests may be skipped if the operating system does not permit symbolic-link creation.
 
 Project Structure
-Plaintext
+``` Plaintext
 TackOnMCP/
 │
 ├── TackOn.py
@@ -227,3 +229,4 @@ TackOnMCP/
 ├── README.md
 │
 └── .venv/
+```
