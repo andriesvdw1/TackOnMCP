@@ -138,3 +138,86 @@ The operation preserves the original file contents and refuses to rename the fil
 ```bash
 git clone <repository-url>
 cd TackOnMCP
+```
+2. Create a virtual environment
+Windows:
+
+PowerShell
+python -m venv .venv
+.venv\Scripts\activate
+Linux:
+
+Bash
+python3 -m venv .venv
+source .venv/bin/activate
+3. Install dependencies
+Bash
+python -m pip install --upgrade pip
+python -m pip install mcp requests
+4. Start the server
+Bash
+python TackOn.py
+The server uses MCP's standard input/output (stdio) transport.
+
+It is intended to be launched by an MCP-compatible client rather than operated as a standalone HTTP server.
+
+Workspace Configuration
+TackOn uses the directory from which the server process is launched as its workspace.
+
+The workspace is determined by:
+
+Python
+BASE_DIR = Path.cwd().resolve()
+For example, if the server is launched from:
+
+Plaintext
+C:\Users\Admin\TackOnWorkspace
+That directory becomes the workspace for file operations.
+
+Files can be created inside subdirectories, provided those directories remain within the workspace.
+
+Important: Launch the server with the intended workspace as its working directory. The workspace is not automatically set to the location of TackOn.py.
+
+Security
+TackOn includes basic filesystem protections:
+
+Resolves paths before accessing files.
+
+Rejects paths outside the workspace.
+
+Checks resolved paths to prevent directory traversal.
+
+Rejects symbolic links that resolve outside the workspace.
+
+Prevents accidental overwriting during normal file creation.
+
+Prevents extension changes from replacing existing destination files.
+
+The workspace restriction is an application-level safeguard, not a complete operating-system security boundary. For stronger isolation, run the server under a dedicated operating-system account with appropriate filesystem permissions.
+
+Only connect trusted MCP clients, since connected AI assistants can request file operations and downloads within the workspace.
+
+Running the Tests
+TackOn includes a pytest test suite covering file operations, extension handling, overwrite protection, and path validation.
+
+1. Install pytest
+Bash
+python -m pip install pytest
+2. Run the tests
+From the project directory:
+
+Bash
+python -m pytest -v
+The tests use temporary directories to isolate file operations and avoid modifying your actual workspace.
+
+Symbolic-link tests may be skipped if the operating system does not permit symbolic-link creation.
+
+Project Structure
+Plaintext
+TackOnMCP/
+│
+├── TackOn.py
+├── test_tackon.py
+├── README.md
+│
+└── .venv/
